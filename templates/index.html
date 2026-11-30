@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Furniture Explorer – 3D Models & Furniture Analytics</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <p class="eyebrow">CPS 5745 · Data Visualization</p>
+      <h1>Furniture Explorer</h1>
+    </div>
+    <nav>
+      <a href="#viewer">3D Viewer</a>
+      <a href="#analytics">Analytics</a>
+      <a href="#sources">Sources</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="viewer" class="panel viewer-panel">
+      <div class="viewer-column">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">ModelNet40 chair subset</p>
+            <h2>3D Chair Viewer</h2>
+          </div>
+          <label class="selector-label">Chair model
+            <select id="mesh-selector" aria-label="Select chair model"></select>
+          </label>
+        </div>
+        <div id="mesh-canvas" role="img" aria-label="Interactive 3D view of a ModelNet40 chair">
+          <div id="canvas-loading">Loading actual chair geometry…</div>
+        </div>
+        <p class="coordinate-note">Coordinates are in <strong>source model units</strong>. Physical scale is not established.</p>
+      </div>
+
+      <aside class="measurements">
+        <p class="eyebrow">Selected mesh</p>
+        <h3 id="selected-name">—</h3>
+        <div class="metric-grid">
+          <article><span>Vertices</span><strong id="metric-vertices">—</strong></article>
+          <article><span>Triangles</span><strong id="metric-triangles">—</strong></article>
+          <article><span>X extent</span><strong id="metric-x">—</strong></article>
+          <article><span>Y extent</span><strong id="metric-y">—</strong></article>
+          <article><span>Z extent</span><strong id="metric-z">—</strong></article>
+          <article><span>Surface area</span><strong id="metric-area">—</strong></article>
+        </div>
+        <div class="status-row">
+          <span>Watertight</span>
+          <strong id="metric-watertight" class="status">—</strong>
+        </div>
+        <a id="mesh-source" class="source-link" href="#" target="_blank" rel="noopener">View source mesh ↗</a>
+      </aside>
+    </section>
+
+    <section id="analytics" class="panel analytics-panel">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">IKEA Saudi catalog · 2020 historical snapshot</p>
+          <h2>Furniture Analytics</h2>
+        </div>
+        <label class="selector-label">Category filter
+          <select id="category-filter" aria-label="Filter furniture charts by category">
+            <option value="All">All categories</option>
+          </select>
+        </label>
+      </div>
+      <div class="charts-grid">
+        <article class="chart-card">
+          <h3>Average historical price by category</h3>
+          <p class="chart-unit">Average price (Saudi Riyals, SAR)</p>
+          <div id="price-chart" class="chart"></div>
+        </article>
+        <article class="chart-card">
+          <h3>Product dimensions</h3>
+          <p class="chart-unit">Width × height (centimeters, cm)</p>
+          <div id="dimension-chart" class="chart"></div>
+        </article>
+      </div>
+    </section>
+
+    <section id="sources" class="panel sources-panel">
+      <div>
+        <p class="eyebrow">Data provenance</p>
+        <h2>Sources & relationship</h2>
+      </div>
+      <div class="source-grid">
+        <article>
+          <h3>ModelNet40</h3>
+          <p>Five actual chair meshes are from the instructor’s public ModelNet40 folder. Coordinates do not establish physical dimensions.</p>
+          <a href="https://modelnet.cs.princeton.edu" target="_blank" rel="noopener">ModelNet40 website ↗</a>
+        </article>
+        <article>
+          <h3>IKEA Kaggle dataset</h3>
+          <p>“IKEA Furniture,” scraped from IKEA Saudi Arabia on 20 April 2020. The Kaggle page reports the use/source as the scraped IKEA link and does not identify a standard reusable license.</p>
+          <a id="ikea-source" href="https://www.kaggle.com/datasets/ahmedkallam/ikea-sa-furniture-web-scraping" target="_blank" rel="noopener">Kaggle dataset & license ↗</a>
+        </article>
+        <article>
+          <h3>Cleaning & units</h3>
+          <p id="cleaning-summary">Loading cleaning documentation…</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <div id="tooltip" class="tooltip" role="tooltip"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+  <script type="module" src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
